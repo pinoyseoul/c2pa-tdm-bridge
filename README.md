@@ -1,5 +1,7 @@
 # c2pa-tdm-bridge
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25638340.svg)](https://doi.org/10.5281/zenodo.25638340)
+
 When an image, video, audio file, or PDF with Content Credentials is uploaded to a website or CMS, re-encoding strips its embedded C2PA manifest. Even when the file stays intact, web crawlers rarely download and parse binary C2PA boxes to read AI training opt-outs.
 
 `c2pa-tdm-bridge` is a lightweight Node.js library and CLI built on [`@trustnxt/c2pa-ts`](https://github.com/TrustNXT/c2pa-ts) that reads embedded Content Credentials (PDF, JPEG, PNG, HEIC, MP3, MP4) and exports two plain JSON outputs that survive stripping and cover every file type in a collection (including datasets and software archives):
