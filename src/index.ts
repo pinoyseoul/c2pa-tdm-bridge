@@ -497,10 +497,10 @@ export async function buildArchivalSidecarAndTdmRep(
     ...(isObraa ? { $schema: 'https://obraa.org/schemas/obraa-asset-v1.0.json' } : {}),
     ...(options.pid ? { pid: options.pid, ...(isObraa ? { scheme: detectPidScheme(options.pid) } : {}) } : {}),
     resource_type: resourceType,
-    title,
+    title: isObraa ? (title || options.fileName) : title,
     creators: creators.map(name => ({ name })),
     rights: {
-      holder,
+      holder: isObraa ? (holder || 'Unknown') : holder,
       ...(isObraa ? { status: 'all_rights_reserved' } : {}),
       license,
       tdm_reservation: tdmReservation === 1,

@@ -149,6 +149,8 @@ describe('c2pa-tdm-bridge', () => {
     });
     assert.equal(out.$schema, 'https://obraa.org/schemas/obraa-asset-v1.0.json');
     assert.equal(out.scheme, 'ark');
+    assert.equal(out.title, 'preprint.pdf');
+    assert.equal(out.rights.holder, 'Unknown');
     assert.equal(out.resource_type, 'JournalArticle');
     assert.equal(out.integrity.fadgi_tcr4cap_tier, 1);
   });
