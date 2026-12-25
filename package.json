@@ -1,0 +1,57 @@
+{
+  "name": "c2pa-tdm-bridge",
+  "version": "0.1.0",
+  "description": "Bridge C2PA and CAWG training-mining assertions to W3C TDMRep headers/tdmrep.json and detached FADGI TCR4CAP archival provenance sidecars across all 8 resource classes.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/pinoyseoul/c2pa-tdm-bridge#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pinoyseoul/c2pa-tdm-bridge.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "c2pa-tdm-bridge": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepack": "npm run build",
+    "test": "npm run build && node --test tests/bridge.test.mjs"
+  },
+  "keywords": [
+    "c2pa",
+    "cawg",
+    "tdmrep",
+    "w3c-tdm",
+    "provenance",
+    "glam",
+    "fadgi",
+    "tcr4cap",
+    "digital-preservation",
+    "archival-sidecar"
+  ],
+  "dependencies": {
+    "@trustnxt/c2pa-ts": "^0.14.1",
+    "reflect-metadata": "^0.2.2"
+  },
+  "devDependencies": {
+    "@peculiar/x509": "^2.1.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.0"
+  }
+}
