@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+type: software
+title: "c2pa-tdm-bridge: C2PA and CAWG Opt-Outs to W3C TDMRep and Archival Sidecars"
+authors:
+  - family-names: "Ang"
+    given-names: "Nash"
+    affiliation: "OBRAA"
+    orcid: "https://orcid.org/0009-0001-7920-4027"
+repository-code: "https://github.com/pinoyseoul/c2pa-tdm-bridge"
+license: "Apache-2.0"
+keywords:
+  - "C2PA"
+  - "CAWG"
+  - "W3C TDMRep"
+  - "FADGI TCR4CAP"
+  - "content verification"
+  - "digital preservation"
+  - "TypeScript"
+  - "Node.js"

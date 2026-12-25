@@ -1,0 +1,42 @@
+{
+  "title": "c2pa-tdm-bridge: C2PA and CAWG Opt-Outs to W3C TDMRep and Archival Sidecars",
+  "upload_type": "software",
+  "access_right": "open",
+  "language": "eng",
+  "license": "apache-2.0",
+  "creators": [
+    {
+      "name": "Ang, Nash",
+      "affiliation": "OBRAA",
+      "orcid": "0009-0001-7920-4027"
+    }
+  ],
+  "description": "Uploading a media file or PDF with Content Credentials to a website or CMS often strips its embedded C2PA manifest, and web crawlers rarely parse binary C2PA boxes to read AI training opt-outs.\n\nBuilt on @trustnxt/c2pa-ts, this Node.js library and CLI reads embedded C2PA and CAWG training-mining assertions from PDF, JPEG, PNG, HEIC, MP3, and MP4 files. It exports matching W3C TDMRep headers and tdmrep.json rules alongside detached SHA-256 archival provenance sidecars covering all 8 DataCite resource classes, including datasets and software.",
+  "keywords": [
+    "C2PA",
+    "CAWG",
+    "W3C TDMRep",
+    "FADGI TCR4CAP",
+    "content verification",
+    "digital preservation",
+    "TypeScript",
+    "Node.js"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/pinoyseoul/c2pa-tdm-bridge",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/TrustNXT/c2pa-ts",
+      "relation": "references",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://www.w3.org/2022/tdmrep/",
+      "relation": "references"
+    }
+  ],
+  "notes": "Requires Node.js 20 or newer. Supports single-file inspection and directory batch generation of .well-known/tdmrep.json. Archived in Software Heritage under Save Request #2805827."
+}
