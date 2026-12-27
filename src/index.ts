@@ -46,6 +46,8 @@ export interface ArchivalSidecar {
   pid?: string;
   scheme?: string;
   resource_type: ResourceClass;
+  resource_type_uri?: string;
+  resource_class?: string;
   title: string | null;
   creators: Array<{ name: string }>;
   rights: {
@@ -491,12 +493,33 @@ export async function buildArchivalSidecarAndTdmRep(
   };
 
   const isObraa = options.format === 'obraa';
+  const coarResourceTypeUris: Record<ResourceClass, string> = {
+    JournalArticle: 'http://purl.org/coar/resource_type/c_6501',
+    Audiovisual: 'http://purl.org/coar/resource_type/c_12ce',
+    Sound: 'http://purl.org/coar/resource_type/c_18cc',
+    Image: 'http://purl.org/coar/resource_type/c_c513',
+    Software: 'http://purl.org/coar/resource_type/c_5ce6',
+    Dataset: 'http://purl.org/coar/resource_type/c_ddb1',
+    Patent: 'http://purl.org/coar/resource_type/c_15cf',
+    Other: 'http://purl.org/coar/resource_type/c_1843',
+  };
+  const obraaClassNames: Record<ResourceClass, string> = {
+    JournalArticle: 'Publication',
+    Audiovisual: 'Film',
+    Sound: 'Audio',
+    Image: 'Visual',
+    Software: 'Software',
+    Dataset: 'Dataset',
+    Patent: 'Patent',
+    Other: 'Other',
+  };
 
   return {
     profile: 'fadgi-tcr4cap-sidecar/v1',
     ...(isObraa ? { $schema: 'https://obraa.org/schemas/obraa-asset-v1.0.json' } : {}),
     ...(options.pid ? { pid: options.pid, ...(isObraa ? { scheme: detectPidScheme(options.pid) } : {}) } : {}),
     resource_type: resourceType,
+    ...(isObraa ? { resource_type_uri: coarResourceTypeUris[resourceType], resource_class: obraaClassNames[resourceType] } : {}),
     title: isObraa ? (title || options.fileName) : title,
     creators: creators.map(name => ({ name })),
     rights: {
