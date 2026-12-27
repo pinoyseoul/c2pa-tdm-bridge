@@ -1,6 +1,6 @@
 {
   "name": "c2pa-tdm-bridge",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Bridge C2PA and CAWG training-mining assertions to W3C TDMRep headers/tdmrep.json and detached FADGI TCR4CAP archival provenance sidecars across all 8 resource classes.",
   "type": "module",
   "license": "Apache-2.0",
